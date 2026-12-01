@@ -1,0 +1,24 @@
+# Named places in the warehouse, in the map frame (metres, radians).
+# The map frame equals the simulator's world frame because the robot starts at
+# the origin facing +x when the map is built.
+#
+#   x, y, yaw : docking pose (robot centre when it is in front of the counter/shelf)
+#   dock      : true -> Nav2 drives to a staging pose 0.5 m behind, then the robot
+#               creeps forward with the lidar until it is dock_distance from the face
+#   teleop    : hand control of the arm is switched on after arriving
+stations:
+  home:    {x: 0.0, y:  0.0, yaw:  0.0,     dock: false, teleop: false}
+  pickup:  {x: 2.5, y: -4.2, yaw: -1.5708,  dock: true,  teleop: true}
+  shelf_A: {x: 5.5, y:  2.3, yaw:  1.5708,  dock: true,  teleop: true}
+  shelf_B: {x: 6.5, y:  0.2, yaw: -1.5708,  dock: true,  teleop: true}
+  shelf_C: {x: 9.5, y: -3.1, yaw: -1.5708,  dock: true,  teleop: true}
+
+dock_distance: 0.40      # lidar range to the face when docked (m)
+
+# Raise your free hand above your shoulder and hold up N fingers for 2 s.
+gestures:
+  1: goto pickup
+  2: goto shelf_A
+  3: goto shelf_B
+  4: goto shelf_C
+  0: goto home           # fist
